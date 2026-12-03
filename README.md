@@ -62,7 +62,7 @@ Phase 1 — Infrastructure Deployment
 - [x] Install Ubuntu Desktop
 - [x] Install Windows 11
 - [x] Install Wazuh
-- [ ] Complete network connectivity validation
+- [x] Complete network connectivity validation
 - [ ] Create baseline virtual machine snapshots
 - [ ] Configure Wazuh endpoint agents
 - [ ] Establish normal system activity baselines
