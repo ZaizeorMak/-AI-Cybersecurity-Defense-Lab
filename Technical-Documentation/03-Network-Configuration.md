@@ -456,41 +456,129 @@ The effectiveness of these controls will be evaluated throughout the laboratory 
 
 ## 12. Network Connectivity Verification
 
-Connectivity testing is required to confirm that the laboratory systems communicate as intended.
+**Verification Date:** December 3, 2026
 
-### 12.1 Connectivity Test Matrix
+**Implementation Status:** Internal Network Connectivity Validated
 
-| Source | Destination | Test Method | Result |
+### 12.1 Verification Objective
+
+The purpose of the network connectivity verification process was to determine whether the virtual infrastructure was operating according to its intended network design.
+
+The primary objectives were to confirm successful internal communication between all laboratory systems, identify potential connectivity problems, and verify that the Windows 11 endpoint did not have direct internet access.
+
+Successful verification establishes the foundational network infrastructure required for centralized security monitoring and subsequent cybersecurity exercises.
+
+### 12.2 Expected Network Behavior
+
+The laboratory was designed to support the following network behavior:
+
+- All five virtual machines should be able to communicate internally.
+- Wazuh should be reachable from the laboratory systems.
+- Windows 11 should be able to communicate with internal laboratory resources.
+- Windows 11 should not have direct internet access.
+- Required application services should be available once configured.
+- Unauthorized external communication should be restricted.
+
+### 12.3 Internal Connectivity Results
+
+| System | Internal Connectivity | Internet Access | Result |
+|---|---|---|---|
+| Kali Linux | Successful | Not verified | Passed internal connectivity |
+| Ubuntu Server | Successful | Not verified | Passed internal connectivity |
+| Ubuntu Desktop | Successful | Not verified | Passed internal connectivity |
+| Windows 11 | Successful | Unavailable as intended | Passed |
+| Wazuh | Successful | Not verified | Passed internal connectivity |
+
+All five virtual machines successfully established internal network communication.
+
+The Windows 11 endpoint was unable to directly access the internet, which was consistent with the intended network configuration.
+
+### 12.4 Application Connectivity Test Matrix
+
+| Source | Destination | Test Method | Status |
 |---|---|---|---|
 | Windows 11 | Wazuh | ICMP ping | Passed |
-| Ubuntu Server | Wazuh | ICMP ping | Pending documentation |
-| Ubuntu Desktop | Wazuh | ICMP ping | Pending |
-| Kali Linux | Wazuh | ICMP ping | Pending |
-| Windows 11 | Ubuntu Server | ICMP ping | Pending |
-| Ubuntu Desktop | Ubuntu Server | ICMP ping | Pending |
+| Ubuntu Server | Wazuh | Internal connectivity | Successful |
+| Ubuntu Desktop | Wazuh | Internal connectivity | Successful |
+| Kali Linux | Wazuh | Internal connectivity | Successful |
+| Windows 11 | Other laboratory systems | Internal connectivity | Successful |
+| Linux systems | Other laboratory systems | Internal connectivity | Successful |
+| Windows 11 | Internet | External connectivity | Unavailable as intended |
 | Windows 11 | Wazuh Manager | TCP 1514 | Pending |
 | Ubuntu Server | Wazuh Manager | TCP 1514 | Pending |
-| Windows 11 | Wazuh Dashboard | HTTPS | Pending |
-| Windows 11 | Internet | External connectivity | Unavailable during previous test |
-| Kali Linux | Internet | Isolation verification | Pending |
+| Ubuntu Desktop | Wazuh Manager | TCP 1514 | Pending |
+| Monitored endpoints | Wazuh enrollment service | TCP 1515 | Pending |
+| Authorized workstation | Wazuh Dashboard | HTTPS | Pending |
+| Remaining virtual machines | Internet | Isolation verification | Pending |
 
-The results of each test will be documented as testing progresses.
+Detailed command outputs and supporting screenshots will be retained as evidence of individual verification activities.
 
-Testing will include both expected successful communication and expected blocked communication.
+### 12.5 Technical Findings
 
-### 12.2 Verification Criteria
+The verification process established the following findings:
 
-The network will be considered ready for the next implementation phase when:
+- Internal communication across all five virtual machines is operational.
+- Wazuh is reachable within the laboratory environment.
+- Windows 11 can communicate with internal laboratory systems without requiring direct internet access.
+- Previously encountered network reachability issues have been resolved.
+- The internal network provides the foundational connectivity required for future security monitoring exercises.
 
-- All intended virtual machines have unique IP addresses.
-- All participating systems use the correct subnet mask.
-- VirtualBox network adapters are configured correctly.
-- Authorized systems can communicate as intended.
-- Required Wazuh services are reachable.
-- Unnecessary external connectivity is restricted.
-- Network configurations are documented.
-- Identified connectivity issues have been investigated.
-- A baseline network configuration has been preserved.
+### 12.6 Security Significance
+
+Restricting direct internet connectivity while maintaining internal communication demonstrates the practical application of network isolation.
+
+This design reduces unnecessary external network exposure and provides a controlled environment for learning endpoint administration, security monitoring, and authorized cybersecurity testing.
+
+Successful internal connectivity also establishes the communication infrastructure required for future Wazuh agent deployment and centralized security event collection.
+
+### 12.7 Verification Criteria
+
+- [x] All five virtual machines deployed.
+- [x] Internal network established.
+- [x] Internal communication across all virtual machines verified.
+- [x] Windows 11 internet restriction verified.
+- [x] Previous network reachability issues resolved.
+- [ ] Complete IP address inventory documented.
+- [ ] All virtual network adapters reviewed.
+- [ ] External network isolation verified across remaining systems.
+- [ ] Required Wazuh application ports verified.
+- [ ] Endpoint firewall configurations reviewed.
+- [ ] Wazuh agent communication verified.
+- [ ] Baseline network configurations preserved.
+
+### 12.8 Limitations
+
+Successful internal network communication does not independently confirm that Wazuh application services, endpoint agents, security event collection, or firewall configurations are functioning correctly.
+
+Additionally, internet access restrictions have only been confirmed for Windows 11 during this verification phase.
+
+Further testing is required before the laboratory can be considered fully validated for controlled cybersecurity simulations.
+
+### 12.9 Lessons Learned
+
+During the network implementation and verification process, I developed a greater understanding of the relationship between virtual network adapters, IP addressing, routing, network isolation, and system communication.
+
+One important lesson was recognizing that the absence of internet connectivity does not necessarily indicate a technical failure.
+
+In a security-focused environment, restricted connectivity may represent an intentional security control.
+
+This experience reinforced the importance of evaluating actual system behavior against established infrastructure requirements rather than making assumptions about how a system should operate.
+
+### 12.10 Enterprise Application
+
+Enterprise IT departments perform infrastructure validation before deploying applications and security monitoring technologies.
+
+These validation activities help ensure that systems communicate as intended, required services are accessible, and unnecessary network exposure is restricted.
+
+The verification process performed in this laboratory introduces practical concepts used in infrastructure deployment, network administration, change management, and cybersecurity operations.
+
+### 12.11 Conclusion
+
+The internal network connectivity milestone has been successfully completed.
+
+The laboratory is ready to proceed with application connectivity verification, Wazuh endpoint integration, centralized security monitoring, and network baseline development.
+
+Additional security validation will be performed before conducting controlled threat simulation exercises.
 
 ## 13. Troubleshooting Methodology
 
