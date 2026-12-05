@@ -78,6 +78,30 @@ The detected activity was generated through authorized authentication testing wi
 
 Further investigation of the individual alerts is required to determine their rule identifiers, timestamps, original log messages, and the reason for the difference between the number of attempted authentications and displayed alerts.
 
+## Authentication Alert Analysis
+
+During the investigation, Wazuh identified four authentication failure alerts originating from Linux-01.
+
+Three alerts were associated with Rule 5557, indicating failed password verification. One alert was associated with Rule 5503, indicating a PAM authentication failure.
+
+## Event Correlation
+
+Two authentication-related alerts occurred approximately 49 milliseconds apart.
+
+This suggests that a single authentication attempt may have generated multiple security events through different Linux authentication components.
+
+Further examination of the original log messages is required to confirm the relationship between these alerts.
+
+## Preliminary Risk Assessment
+
+The activity was generated through authorized testing within the cybersecurity lab. No evidence of account compromise has been established.
+
+## Lessons Learned
+
+This investigation demonstrated the importance of chronological event reconstruction, alert correlation, severity interpretation, and distinguishing observed evidence from assumptions.
+
+Multiple security alerts do not necessarily represent multiple independent security incidents.
+
 ## Status
 
-Detection successful. Individual alert investigation in progress.
+Authentication detection successful. Detailed log analysis and event correlation are in progress.
