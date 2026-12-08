@@ -147,6 +147,37 @@ This investigation demonstrated the importance of examining original log message
 
 I learned that multiple alerts may represent different observations of the same underlying activity and that elevated process identifiers do not necessarily indicate successful privilege escalation.
 
-### Status
 
-Authentication detection and preliminary event correlation completed successfully. Investigation of subsequent session activity is pending.
+
+## Successful Authentication Analysis
+
+During the investigation, I examined Wazuh Rule 5501, which detects the opening of a PAM user session.
+
+The examined event identified the labadmin account initiating a privileged session under the root account through sudo.
+
+### Event Details
+
+- Endpoint: Linux-01
+- IP address: 10.10.10.20
+- Source account: labadmin
+- Destination account: root
+- Application: sudo
+- Rule ID: 5501
+- Severity: 3
+- MITRE ATT&CK ID: T1078
+- MITRE ATT&CK technique: Valid Accounts
+- Event date: December 3, 2026
+
+### Analyst Assessment
+
+The original log confirmed that a privileged session was successfully opened. However, the event occurred one day before the authentication failures under investigation.
+
+Therefore, the event cannot be directly correlated with the December 4 authentication failures.
+
+Additional investigation is required to locate and analyze the subsequent session recorded on December 4.
+
+### Lessons Learned
+
+This exercise reinforced the importance of verifying event dates, examining original logs, identifying source and destination accounts, and understanding privilege-related activity.
+
+I also learned that similar detection rules may be triggered by unrelated activities. Matching rule identifiers alone is insufficient to establish a relationship between security events.
