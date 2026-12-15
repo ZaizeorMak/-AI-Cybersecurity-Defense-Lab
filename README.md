@@ -1,106 +1,232 @@
-# -AI-Cybersecurity-Defense-Lab
-A controlled cybersecurity home lab designed to develop practical skills in security operations, threat detection, incident response, system administration, and AI-assisted cybersecurity defense.
-
 # AI Cybersecurity Defense Home Lab
+
+**Project Started:** November 29, 2026
+**Project Status:** Active Development
+**Current Phase:** Security Monitoring and Log Analysis
+**Last Updated:** December 14, 2026
 
 ## Project Overview
 
-This project is designed to simulate a small enterprise IT and cybersecurity environment using virtual machines, network isolation, security monitoring, and artificial intelligence.
+The AI Cybersecurity Defense Home Lab is a controlled virtual environment designed to develop practical skills in cybersecurity, networking, system administration, security monitoring, incident response, and AI-assisted threat detection.
 
-The primary objective is to develop practical experience in identifying, monitoring, investigating, and responding to cybersecurity threats, including emerging threats involving artificial intelligence.
+This project simulates components of an enterprise IT environment, allowing me to investigate security events, identify potential threats, troubleshoot infrastructure problems, and understand how security professionals monitor and defend computer systems.
 
-This environment provides a controlled learning platform where security concepts can be applied without intentionally exposing production systems or external networks to security testing.
+The environment is intended for educational and defensive cybersecurity purposes.
 
-## Why I Created This Project
+## Purpose of This Project
 
-After completing my degree in Data and Cybersecurity, I recognized the importance of developing practical experience beyond academic knowledge and certifications.
+The purpose of this project is to bridge the gap between theoretical cybersecurity knowledge and practical experience.
 
-I created this project to strengthen my technical abilities, improve my troubleshooting skills, and gain a better understanding of how cybersecurity professionals identify and respond to threats in real-world environments.
+Rather than relying exclusively on coursework and certifications, I am developing hands-on experience by building, configuring, maintaining, and monitoring a virtual security environment.
 
-As artificial intelligence becomes increasingly integrated into cybersecurity, I also want to understand how threat actors may use AI and how security professionals can leverage AI responsibly to improve defensive capabilities.
+My objectives include:
 
-Rather than focusing exclusively on theoretical learning, this project allows me to apply what I have learned, identify gaps in my knowledge, troubleshoot technical problems, and document my professional development.
+- Developing practical Security Operations Center (SOC) skills.
+- Understanding Windows and Linux system administration.
+- Learning centralized security monitoring using Wazuh.
+- Investigating authentication events and suspicious activities.
+- Understanding network isolation and segmentation.
+- Developing technical troubleshooting and problem-solving skills.
+- Exploring AI-assisted cybersecurity operations.
+- Practicing professional technical documentation and incident reporting.
 
-## Project Objectives
+## Hardware Environment
 
-- Build a controlled virtual cybersecurity environment.
-- Develop Windows and Linux system administration skills.
-- Understand network segmentation and isolation.
-- Configure centralized security monitoring using Wazuh.
-- Simulate authorized security events within a controlled environment.
-- Analyze system logs and security alerts.
-- Develop threat detection and incident response skills.
-- Explore AI-assisted security analysis.
-- Understand the limitations and risks of artificial intelligence in cybersecurity.
-- Document technical challenges, solutions, and lessons learned.
-
-## Lab Infrastructure
-
-| System | Primary Purpose |
+| Component | Specification |
 |---|---|
-| Kali Linux | Authorized security testing and threat simulation |
-| Ubuntu Server | Linux server administration, service monitoring, and security hardening |
-| Ubuntu Desktop | AI security research, automation, and defensive security tools |
-| Windows 11 | Windows endpoint monitoring and security investigation |
-| Wazuh | Centralized security monitoring, log analysis, and threat detection |
-| VirtualBox | Virtualization and network configuration |
+| Processor | AMD Ryzen 9 9900X |
+| Memory | 64 GB DDR5 |
+| Graphics Card | AMD Radeon AI PRO R9700 32 GB |
+| Storage | 2 TB NVMe SSD |
+| Host Operating System | Ubuntu Linux |
+| Virtualization Platform | Oracle VirtualBox |
+| Local AI Platform | Ollama and Open WebUI |
 
-## Security and Ethical Considerations
+The hardware provides sufficient computing resources for running multiple virtual machines and experimenting with locally hosted AI models.
 
-All security testing will be conducted against systems that I own and control within the designated laboratory environment.
+## Virtual Lab Infrastructure
 
-The project is intended exclusively for educational purposes, defensive cybersecurity research, and professional development.
+| Virtual Machine | Operating System | Purpose | Status |
+|---|---|---|---|
+| Wazuh Server | Linux | Centralized security monitoring and SIEM | Operational |
+| Linux-01 | Ubuntu Server | Linux administration and endpoint monitoring | Operational |
+| WIN-01 | Windows 11 | Windows endpoint security and monitoring | Operational |
+| AI-SEC-1 | Ubuntu Desktop | AI-assisted cybersecurity research | Operational |
+| Kali Linux | Kali Linux | Controlled security testing | Operational |
 
-AI-generated security recommendations will be independently reviewed and validated before implementation.
+## Network Architecture
 
-## Current Project Status
+The virtual environment utilizes a dedicated VirtualBox internal network named `AI-Defense-Lab`.
 
-Phase 1 — Infrastructure Deployment
+**Internal network:** `10.10.10.0/24`
 
-- [x] Install Kali Linux
-- [x] Install Ubuntu Server
-- [x] Install Ubuntu Desktop
-- [x] Install Windows 11
-- [x] Install Wazuh
-- [x] Complete network connectivity validation
-- [ ] Create baseline virtual machine snapshots
-- [ ] Configure Wazuh endpoint agents
-- [ ] Establish normal system activity baselines
-- [ ] Configure system hardening
-- [ ] Perform controlled security simulations
-- [ ] Investigate security alerts
-- [ ] Implement AI-assisted security analysis
-- [ ] Create incident response reports
+The internal network allows the virtual machines to communicate with one another while providing a controlled environment for cybersecurity exercises.
 
-## Documentation Approach
+The Windows 11 endpoint is intentionally configured without internet access to reduce unnecessary external exposure during security testing.
 
-Throughout this project, I will document:
+Network connectivity has been validated between the virtual machines.
 
-- Technical configurations
-- Security decisions
-- Installation procedures
-- Troubleshooting methodologies
-- Errors and their root causes
-- Corrective actions
-- Security test results
-- Lessons learned
-- Opportunities for improvement
+## Technologies and Tools
 
-The goal is not simply to build a functioning laboratory but to develop the analytical thinking, technical troubleshooting, and documentation skills required of an IT and cybersecurity professional.
+- Oracle VirtualBox
+- Wazuh SIEM and XDR
+- Ubuntu Server
+- Ubuntu Desktop
+- Windows 11
+- Kali Linux
+- Linux Netplan
+- TCP/IP networking
+- Linux authentication logs
+- Pluggable Authentication Modules (PAM)
+- Ollama
+- Open WebUI
+- GitHub
+- Markdown documentation
 
-## Target Skills
+## Project Progress
 
-- Security Operations Center (SOC) fundamentals
-- Security Information and Event Management (SIEM)
+### Phase 1 — Infrastructure Deployment
+
+- [x] Prepare host operating system
+- [x] Install and configure VirtualBox
+- [x] Deploy Wazuh Server
+- [x] Deploy Ubuntu Server
+- [x] Deploy Windows 11
+- [x] Deploy Ubuntu Desktop
+- [x] Deploy Kali Linux
+- [x] Configure virtual networking
+- [x] Validate internal network connectivity
+- [x] Validate Windows endpoint internet isolation
+
+### Phase 2 — Security Monitoring
+
+**Status: In Progress**
+
+- [x] Deploy Wazuh security monitoring infrastructure
+- [x] Prepare Linux-01 for endpoint monitoring
+- [x] Begin investigating Linux authentication events
+- [x] Examine PAM-related security events
+- [ ] Complete validation of Linux endpoint log collection
+- [ ] Confirm failed authentication alert detection
+- [ ] Configure Windows endpoint monitoring
+- [ ] Investigate Windows security events
+- [ ] Complete first security investigation report
+
+### Phase 3 — System Hardening
+
+**Status: Planned**
+
+- [ ] Review Linux user permissions
+- [ ] Review Windows security configurations
+- [ ] Configure firewall rules
+- [ ] Investigate unnecessary services
+- [ ] Implement least-privilege principles
+- [ ] Document security configuration changes
+
+### Phase 4 — Threat Detection and Incident Response
+
+**Status: Planned**
+
+- [ ] Simulate unauthorized authentication attempts
+- [ ] Investigate suspicious network activity
+- [ ] Analyze security alerts
+- [ ] Identify false positives
+- [ ] Develop incident response procedures
+- [ ] Map observed activity to MITRE ATT&CK
+- [ ] Produce incident investigation reports
+
+### Phase 5 — AI-Assisted Cybersecurity
+
+**Status: Planned**
+
+- [ ] Integrate locally hosted AI models into defensive workflows
+- [ ] Develop Python-based log analysis scripts
+- [ ] Experiment with AI-assisted alert summarization
+- [ ] Evaluate AI-generated security recommendations
+- [ ] Investigate AI hallucinations and false positives
+- [ ] Explore AI-assisted incident reporting
+- [ ] Evaluate the security risks of AI integration
+
+## Practical Lab Exercises
+
+| Lab | Description | Status |
+|---|---|---|
+| Lab 01 | Virtual infrastructure deployment and network configuration | Completed |
+| Lab 02 | Linux endpoint monitoring and authentication analysis | In Progress |
+| Lab 03 | Windows endpoint monitoring | Planned |
+| Lab 04 | File integrity monitoring | Planned |
+| Lab 05 | Network traffic analysis | Planned |
+| Lab 06 | Linux and Windows system hardening | Planned |
+| Lab 07 | Security incident investigation | Planned |
+| Lab 08 | AI-assisted security log analysis | Planned |
+
+## Technical Challenges and Troubleshooting
+
+During the development of this environment, several technical challenges were encountered.
+
+| Technical Challenge | Status |
+|---|---|
+| VirtualBox kernel module and Secure Boot compatibility | Resolved |
+| Ubuntu virtual machine graphical display problems | Resolved |
+| Ubuntu Server network connectivity | Resolved |
+| Virtual machine IP addressing and configuration | Resolved |
+| Windows endpoint network isolation | Validated |
+| Linux authentication alert identification | Under Investigation |
+
+These challenges provide opportunities to develop root-cause analysis, technical troubleshooting, system administration, and analytical thinking skills.
+
+Troubleshooting documentation includes the observed problem, investigation process, commands used, attempted solutions, resolution, and lessons learned.
+
+## Skills Being Developed
+
+### Technical Skills
+
+- Security monitoring
+- SIEM administration
+- Log analysis
+- Linux system administration
+- Windows system administration
+- Network configuration
+- Virtualization
 - Endpoint security
-- Windows and Linux administration
-- Network security
-- Threat detection
-- Incident response
-- Vulnerability management
-- AI-assisted cybersecurity analysis
+- Technical troubleshooting
+- Root-cause analysis
+- Security event investigation
+
+### Professional Skills
+
 - Technical documentation
+- Analytical thinking
+- Problem-solving
+- Independent research
+- Incident reporting
+- Continuous learning
+- Evidence-based decision-making
 
-## Project Status
+## Lessons Learned
 
-This project is currently under active development. Documentation will be updated as additional configurations, security exercises, and investigations are completed.
+Building this environment has demonstrated that cybersecurity requires more than familiarity with security tools. It requires an understanding of networking, operating systems, system dependencies, and how different technologies interact.
+
+Technical failures are documented as learning opportunities. Each investigation helps improve my ability to identify problems, evaluate possible causes, test solutions, and verify results.
+
+This project emphasizes understanding why a solution works rather than simply following instructions.
+
+## Project Update Log
+
+| Date | Progress |
+|---|---|
+| November 2026 | Began virtual cybersecurity infrastructure deployment |
+| December 1, 2026 | Deployed the five primary virtual machines |
+| December 2026 | Validated internal network connectivity and endpoint isolation |
+| December 2026 | Began Linux endpoint monitoring and authentication event investigation |
+| December 14, 2026 | Updated project documentation to reflect current progress |
+
+## Disclaimer
+
+All security testing performed within this project is intended for educational purposes and is conducted against systems that I own or am authorized to test.
+
+## Final Objective
+
+The long-term objective is to develop an enterprise-inspired cybersecurity environment that combines traditional defensive security practices with emerging AI technologies while maintaining human oversight, security, and responsible use.
+
+This repository documents my continuing development as an IT and cybersecurity professional through practical implementation, investigation, troubleshooting, and continuous learning.
