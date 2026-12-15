@@ -162,7 +162,9 @@ Network connectivity has been validated between the virtual machines.
 
 ## Technical Challenges and Troubleshooting
 
-During the development of this environment, several technical challenges were encountered.
+Throughout the development of this cybersecurity home lab, various infrastructure, networking, virtualization, and security monitoring challenges have been encountered.
+
+These challenges are documented through GitHub Issues to maintain a structured record of technical investigations, root-cause analysis, attempted solutions, successful resolutions, and lessons learned.
 
 | Technical Challenge | Status |
 |---|---|
@@ -173,9 +175,7 @@ During the development of this environment, several technical challenges were en
 | Windows endpoint network isolation | Validated |
 | Linux authentication alert identification | Under Investigation |
 
-These challenges provide opportunities to develop root-cause analysis, technical troubleshooting, system administration, and analytical thinking skills.
-
-Troubleshooting documentation includes the observed problem, investigation process, commands used, attempted solutions, resolution, and lessons learned.
+Both resolved and ongoing issues are maintained to demonstrate continuous learning, analytical thinking, and practical troubleshooting experience.
 
 ## Skills Being Developed
 
